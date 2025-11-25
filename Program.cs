@@ -1,3 +1,5 @@
+using ReservasLabs.Data;
+
 namespace ReservasLabs
 {
     public class Program
@@ -8,6 +10,9 @@ namespace ReservasLabs
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            // Repositorio en memoria para reservas (un solo objeto para toda la app)
+            builder.Services.AddSingleton<ReservaRepository>();
 
             var app = builder.Build();
 
