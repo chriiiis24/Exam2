@@ -1,0 +1,59 @@
+﻿@model IEnumerable<ReservasLabs.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Listado de reservas";
+}
+
+<h1 class="mb-3">Reservas de laboratorio</h1>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<p>
+    <a asp-action="Crear" class="btn btn-primary">
+        Nueva reserva
+    </a>
+</p>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-info">
+        No hay reservas registradas.
+    </div>
+}
+else
+{
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Profesor</th>
+                <th>Correo institucional</th>
+                <th>Laboratorio</th>
+                <th>Fecha</th>
+                <th>Hora inicio</th>
+                <th>Hora fin</th>
+                <th>Motivo</th>
+                <th>Código</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.NombreProfesor</td>
+                    <td>@r.CorreoInstitucional</td>
+                    <td>@r.Laboratorio</td>
+                    <td>@r.FechaReserva.ToString("dd/MM/yyyy")</td>
+                    <td>@r.HoraInicio.ToString(@"hh\:mm")</td>
+                    <td>@r.HoraFin.ToString(@"hh\:mm")</td>
+                    <td>@r.Motivo</td>
+                    <td>@r.CodigoReserva</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
